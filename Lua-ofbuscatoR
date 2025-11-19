@@ -1,0 +1,219 @@
+--///////////////////////////////////////////////////////
+-- KEY SYSTEM + LUA OBFUSCATOR GUI (FULL VERSION)
+--///////////////////////////////////////////////////////
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+
+local function randomKey()
+    local function part() return tostring(math.random(1000,9999)) end
+    return part() .. "-" .. part() .. "-" .. part()
+end
+
+local GeneratedKey = randomKey()
+local CorrectKey = ""  -- will be set by "Generate Key"
+
+local KeyUI = Instance.new("ScreenGui", CoreGui)
+KeyUI.Name = "KeySystem"
+KeyUI.ResetOnSpawn = false
+
+local KeyFrame = Instance.new("Frame", KeyUI)
+KeyFrame.Size = UDim2.new(0, 380, 0, 210)
+KeyFrame.Position = UDim2.new(0.5, -190, 0.5, -105)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0,12)
+
+local KeyTitle = Instance.new("TextLabel", KeyFrame)
+KeyTitle.Size = UDim2.new(1,0,0,40)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Text = "Key System"
+KeyTitle.TextColor3 = Color3.fromRGB(255,255,255)
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.TextSize = 22
+
+local GenerateBtn = Instance.new("TextButton", KeyFrame)
+GenerateBtn.Size = UDim2.new(1,-40,0,40)
+GenerateBtn.Position = UDim2.new(0,20,0,55)
+GenerateBtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+GenerateBtn.Text = "Generate Key"
+GenerateBtn.TextColor3 = Color3.fromRGB(255,255,255)
+GenerateBtn.TextSize = 18
+GenerateBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", GenerateBtn)
+
+local KeyLabel = Instance.new("TextLabel", KeyFrame)
+KeyLabel.Size = UDim2.new(1,-40,0,35)
+KeyLabel.Position = UDim2.new(0,20,0,100)
+KeyLabel.Text = "Key: ???"
+KeyLabel.TextColor3 = Color3.fromRGB(0,255,0)
+KeyLabel.BackgroundTransparency = 1
+KeyLabel.Font = Enum.Font.Gotham
+KeyLabel.TextScaled = true
+
+local KeyInput = Instance.new("TextBox", KeyFrame)
+KeyInput.Size = UDim2.new(1,-40,0,40)
+KeyInput.Position = UDim2.new(0,20,0,140)
+KeyInput.BackgroundColor3 = Color3.fromRGB(30,30,30)
+KeyInput.PlaceholderText = "Enter Key"
+KeyInput.TextColor3 = Color3.fromRGB(255,255,255)
+KeyInput.Font = Enum.Font.Gotham
+KeyInput.TextScaled = true
+Instance.new("UICorner", KeyInput)
+
+local SubmitBtn = Instance.new("TextButton", KeyFrame)
+SubmitBtn.Size = UDim2.new(1,-40,0,40)
+SubmitBtn.Position = UDim2.new(0,20,0,185)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(0,140,255)
+SubmitBtn.Text = "Verify Key"
+SubmitBtn.TextColor3 = Color3.fromRGB(255,255,255)
+SubmitBtn.TextSize = 20
+SubmitBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", SubmitBtn)
+
+-------------------------------------------------------------------
+-- KEY BUTTON FUNCTIONS
+-------------------------------------------------------------------
+
+GenerateBtn.MouseButton1Click:Connect(function()
+    CorrectKey = GeneratedKey
+    KeyLabel.Text = "Key: " .. GeneratedKey
+end)
+
+local function UnlockObfuscator()
+    KeyUI:Destroy()
+
+    --///////////////////////////////////////////////////////
+    -- MAIN OBFUSCATOR GUI STARTS HERE
+    --///////////////////////////////////////////////////////
+
+    local HttpService = game:GetService("HttpService")
+
+    local UI = Instance.new("ScreenGui", CoreGui)
+    UI.Name = "LuaObfuscatorUI"
+    UI.ResetOnSpawn = false
+
+    local Main = Instance.new("Frame", UI)
+    Main.Size = UDim2.new(0, 500, 0, 350)
+    Main.Position = UDim2.new(0.5, -250, 0.5, -175)
+    Main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+    Main.Active = true
+    Main.Draggable = true
+    Instance.new("UICorner", Main).CornerRadius = UDim.new(0,12)
+
+    local Title = Instance.new("TextLabel", Main)
+    Title.Size = UDim2.new(1,-40,0,40)
+    Title.Position = UDim2.new(0,10,0,0)
+    Title.BackgroundTransparency = 1
+    Title.Text = "Lua Obfuscator"
+    Title.TextColor3 = Color3.fromRGB(255,255,255)
+    Title.TextScaled = true
+    Title.Font = Enum.Font.GothamBold
+
+    local MinBtn = Instance.new("TextButton", Main)
+    MinBtn.Size = UDim2.new(0,30,0,30)
+    MinBtn.Position = UDim2.new(1,-40,0,5)
+    MinBtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    MinBtn.Text = "-"
+    MinBtn.TextScaled = true
+    MinBtn.TextColor3 = Color3.fromRGB(255,255,255)
+    Instance.new("UICorner", MinBtn)
+
+    local Input = Instance.new("TextBox", Main)
+    Input.Size = UDim2.new(1,-20,0.45,-20)
+    Input.Position = UDim2.new(0,10,0,50)
+    Input.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    Input.TextColor3 = Color3.fromRGB(255,255,255)
+    Input.TextXAlignment = Enum.TextXAlignment.Left
+    Input.TextYAlignment = Enum.TextYAlignment.Top
+    Input.PlaceholderText = "Enter your Lua code here..."
+    Input.ClearTextOnFocus = false
+    Input.MultiLine = true
+    Instance.new("UICorner", Input)
+
+    local Output = Instance.new("TextBox", Main)
+    Output.Size = UDim2.new(1,-20,0.45,-20)
+    Output.Position = UDim2.new(0,10,0.5,0)
+    Output.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    Output.TextColor3 = Color3.fromRGB(0,255,0)
+    Output.TextXAlignment = Enum.TextXAlignment.Left
+    Output.TextYAlignment = Enum.TextYAlignment.Top
+    Output.PlaceholderText = "Obfuscated output appears here..."
+    Output.ClearTextOnFocus = false
+    Output.MultiLine = true
+    Output.TextEditable = false
+    Instance.new("UICorner", Output)
+
+    local ObfBtn = Instance.new("TextButton", Main)
+    ObfBtn.Size = UDim2.new(0.48,-15,0,35)
+    ObfBtn.Position = UDim2.new(0,10,1,-45)
+    ObfBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+    ObfBtn.Text = "Obfuscate"
+    ObfBtn.TextColor3 = Color3.fromRGB(255,255,255)
+    ObfBtn.TextScaled = true
+    Instance.new("UICorner", ObfBtn)
+
+    local CopyBtn = Instance.new("TextButton", Main)
+    CopyBtn.Size = UDim2.new(0.48,-15,0,35)
+    CopyBtn.Position = UDim2.new(0.52,10,1,-45)
+    CopyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+    CopyBtn.Text = "Copy Output"
+    CopyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+    CopyBtn.TextScaled = true
+    Instance.new("UICorner", CopyBtn)
+
+    local Bubble = Instance.new("ImageButton", UI)
+    Bubble.Image = "rbxassetid://132124657998513"
+    Bubble.Size = UDim2.new(0,60,0,60)
+    Bubble.Position = UDim2.new(0.5,-30,0.5,-30)
+    Bubble.Visible = false
+    Bubble.Active = true
+    Bubble.Draggable = true
+    Instance.new("UICorner", Bubble).CornerRadius = UDim.new(1,0)
+
+    local function simpleObfuscate(code)
+        local chars = {}
+        for i = 1, #code do
+            table.insert(chars, "\\" .. string.byte(code:sub(i,i)))
+        end
+        return 'loadstring("' .. table.concat(chars) .. '")()'
+    end
+
+    ObfBtn.MouseButton1Click:Connect(function()
+        if Input.Text == "" then
+            Output.Text = "⚠ No code entered!"
+            return
+        end
+        Output.Text = simpleObfuscate(Input.Text)
+    end)
+
+    CopyBtn.MouseButton1Click:Connect(function()
+        if setclipboard then
+            setclipboard(Output.Text)
+        end
+    end)
+
+    MinBtn.MouseButton1Click:Connect(function()
+        Main.Visible = false
+        Bubble.Visible = true
+    end)
+
+    Bubble.MouseButton1Click:Connect(function()
+        Bubble.Visible = false
+        Main.Visible = true
+    end)
+end
+
+SubmitBtn.MouseButton1Click:Connect(function()
+    if KeyInput.Text == CorrectKey and CorrectKey ~= "" then
+        UnlockObfuscator()
+    else
+        KeyInput.Text = "WRONG KEY!"
+        KeyInput.TextColor3 = Color3.fromRGB(255,0,0)
+        task.wait(1)
+        KeyInput.Text = ""
+        KeyInput.TextColor3 = Color3.fromRGB(255,255,255)
+    end
+end)
